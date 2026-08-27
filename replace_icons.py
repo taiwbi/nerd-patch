@@ -121,8 +121,11 @@ def main():
         help="fixed advance for replaced glyphs (default: font em size)",
     )
     parser.add_argument(
-        "--margin", type=float, default=0.20,
-        help="fractional padding inside each glyph cell (default: 0.20; includes SVG strokes)",
+        "--margin", type=float, default=0.08,
+        help=(
+            "fractional padding on each side of the glyph cell "
+            "(default: 0.08, giving icons an 84%% target box)"
+        ),
     )
     parser.add_argument(
         "--trace-resolution", type=int, default=1024,
