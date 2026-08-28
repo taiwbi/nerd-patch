@@ -2,7 +2,7 @@
 """Build a configured font by replacing selected Nerd Font glyphs with SVGs.
 
 Run with FontForge's Python interpreter:
-    fontforge -script replace_icons.py
+    fontforge -script replace_icons.py CONFIG
 """
 
 from __future__ import print_function
@@ -113,8 +113,11 @@ def fit_glyph(glyph, advance, ascent, descent, margin_ratio):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "config",
+        help="path to the JSON icon-replacement config file",
+    )
     parser.add_argument("--source", default="SymbolsNerdFont-Regular.ttf")
-    parser.add_argument("--mapping", default="icon-replacements.json")
     parser.add_argument(
         "--output",
         default=None,
@@ -146,7 +149,7 @@ def main():
         parser.error("missing SVG conversion tool(s): " + ", ".join(missing_tools))
 
     source = absolute_from(SCRIPT_DIR, args.source)
-    mapping_path = absolute_from(SCRIPT_DIR, args.mapping)
+    mapping_path = absolute_from(SCRIPT_DIR, args.config)
     mapping, entries = load_mapping(mapping_path)
     output_name = args.output or mapping.get("output_font")
     if not isinstance(output_name, str) or not output_name.strip():
