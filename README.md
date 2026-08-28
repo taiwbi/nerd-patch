@@ -5,6 +5,8 @@ glyphs in the Nerd Fonts Symbols font with SVG icons from a VS Code icon theme,
 so applications that already use Nerd Font codepoints can render that theme's
 icons as a fallback font.
 
+![NeoVim with Catppuccin Icons](./nerd-patch.png)
+
 ## Downloads
 
 Prebuilt fonts for the Catppuccin and default VS Code icon themes are available
