@@ -2,7 +2,7 @@
 """Build a configured font by replacing selected Nerd Font glyphs with SVGs.
 
 Run with FontForge's Python interpreter:
-    fontforge -script replace_icons.py CONFIG
+    fontforge -script nerd-path.py CONFIG
 """
 
 from __future__ import print_function
@@ -21,7 +21,7 @@ try:
     import psMat
 except ImportError:
     sys.stderr.write(
-        "This script must run under FontForge: fontforge -script replace_icons.py\n"
+        "This script must run under FontForge: fontforge -script nerd-path.py\n"
     )
     raise SystemExit(2)
 
