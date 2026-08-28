@@ -98,4 +98,4 @@ The builder expects FontForge plus `rsvg-convert`, ImageMagick (`magick`), and
 `potrace`. It converts each SVG into an outline, fits it into the original
 Nerd Font glyph cell, and writes the font named by `output_font`.
 
-> This project was coded this heavily using AI.
+> This project was coded heavily using AI.
