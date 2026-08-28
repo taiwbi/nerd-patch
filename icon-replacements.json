@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_font": "SymbolsNerdFont-Regular.ttf",
-  "output_font": "BetterIcons.ttf",
+  "output_font": "Catppuccin.ttf",
   "icon_directory": "catppuccin",
   "notes": "Exact SVG name matches are preferred. The match field documents deliberate semantic fallbacks.",
   "replacements": [
