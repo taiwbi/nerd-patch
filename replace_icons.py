@@ -1,5 +1,5 @@
 #!/usr/bin/env fontforge
-"""Build BetterIcons.ttf by replacing selected Nerd Font glyphs with SVGs.
+"""Build a configured font by replacing selected Nerd Font glyphs with SVGs.
 
 Run with FontForge's Python interpreter:
     fontforge -script replace_icons.py
@@ -115,7 +115,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", default="SymbolsNerdFont-Regular.ttf")
     parser.add_argument("--mapping", default="icon-replacements.json")
-    parser.add_argument("--output", default="BetterIcons.ttf")
+    parser.add_argument(
+        "--output",
+        default=None,
+        help="output font path (default: the mapping's 'output_font' field)",
+    )
     parser.add_argument(
         "--advance-width", type=int, default=None,
         help="fixed advance for replaced glyphs (default: font em size)",
@@ -143,8 +147,14 @@ def main():
 
     source = absolute_from(SCRIPT_DIR, args.source)
     mapping_path = absolute_from(SCRIPT_DIR, args.mapping)
-    output = absolute_from(SCRIPT_DIR, args.output)
     mapping, entries = load_mapping(mapping_path)
+    output_name = args.output or mapping.get("output_font")
+    if not isinstance(output_name, str) or not output_name.strip():
+        parser.error(
+            "mapping must contain a non-empty 'output_font' field "
+            "unless --output is provided"
+        )
+    output = absolute_from(SCRIPT_DIR, output_name)
     icon_dir = absolute_from(SCRIPT_DIR, mapping.get("icon_directory", "css-variables"))
 
     missing = [e["svg"] for e in entries if not os.path.isfile(os.path.join(icon_dir, e["svg"]))]
